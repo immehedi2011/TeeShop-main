@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeeShop Navbar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans m-0">
+
+<!-- Navbar -->
+<!-- ✅ Navbar -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+
+    <!-- Logo -->
+    <div class="text-2xl font-bold text-gray-800">
+      Tee<span class="text-blue-600">Shop</span>
+    </div>
+
+    <!-- Menu Links (Desktop) -->
+    <div class="hidden md:flex space-x-8 font-medium text-gray-700">
+      <a href="#" class="hover:text-blue-600 transition">Home</a>
+      <a href="#" class="hover:text-blue-600 transition">Men</a>
+      <a href="#" class="hover:text-blue-600 transition">Women</a>
+      <a href="#" class="hover:text-blue-600 transition">Kids</a>
+      <a href="#" class="hover:text-blue-600 transition">New Arrivals</a>
+      <a href="#" class="hover:text-blue-600 transition">Sale</a>
+    </div>
+
+    <!-- Icons + Login + Hamburger -->
+    <div class="flex items-center space-x-4">
+      <!-- 🔍 Search -->
+      <button class="text-gray-600 hover:text-blue-600 search-btn">🔍</button>
+
+      <!-- ❤️ Wishlist -->
+      <button class="text-gray-600 hover:text-blue-600">❤️</button>
+
+      <!-- 🛒 Cart -->
+      <div class="relative cursor-pointer text-gray-600 hover:text-blue-600">
+        🛒
+        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-1 rounded-full">2</span>
+      </div>
+
+      <!-- ✅ Login Button (Desktop) -->
+      <a href="login.html" 
+         class="hidden md:inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+        Login
+      </a>
+
+      <!-- ☰ Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none text-2xl">
+        ☰
+      </button>
+    </div>
+  </div>
+
+  <!-- ✅ Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md p-4 space-y-3 font-medium text-gray-700">
+    <a href="#" class="block hover:text-blue-600">Home</a>
+    <a href="#" class="block hover:text-blue-600">Men</a>
+    <a href="#" class="block hover:text-blue-600">Women</a>
+    <a href="#" class="block hover:text-blue-600">Kids</a>
+    <a href="#" class="block hover:text-blue-600">New Arrivals</a>
+    <a href="#" class="block hover:text-blue-600">Sale</a>
+    <!-- ✅ Mobile Login Link -->
+    <a href="login.html" class="block text-blue-600 font-semibold">Login</a>
+  </div>
+</nav>
+
+<!-- ✅ Hidden Search Bar -->
+<div id="search-bar" class="hidden bg-gray-100 p-4">
+  <div class="max-w-4xl mx-auto flex items-center space-x-2">
+    <input type="text" placeholder="Search for t-shirts..." 
+           class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Search</button>
+  </div>
+</div>
+
+<!-- ✅ Script (toggle search + mobile menu) -->
+<script>
+  const searchBtn = document.querySelector(".search-btn");
+  const searchBar = document.getElementById("search-bar");
+  const menuBtn = document.getElementById("menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  // 🔍 Toggle Search
+  if(searchBtn){
+    searchBtn.addEventListener("click", () => {
+      searchBar.classList.toggle("hidden");
+    });
+  }
+
+  // ☰ Toggle Mobile Menu
+  if(menuBtn){
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+  }
+</script>
+
+
+  <!-- ===== Hero Banner (place this RIGHT AFTER </nav>) ===== -->
+<section class="relative w-full min-h-[70vh] md:min-h-[80vh] lg:min-h-[88vh] flex items-center justify-center overflow-hidden">
+
+  <!-- Background image -->
+  <div
+    class="absolute inset-0 bg-center bg-cover animate-scale"
+    style="background-image: url('cover.webp');">
+  </div>
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/50"></div>
+
+  <!-- Content -->
+  <div class="relative max-w-4xl mx-auto px-6 text-center text-white animate-fadeIn">
+    <p class="uppercase tracking-widest text-sm md:text-base opacity-90 animate-slideDown">new season drop</p>
+    <h1 class="mt-3 text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight animate-slideUp">
+      Premium Graphic T-Shirts
+    </h1>
+    <p class="mt-4 text-base md:text-lg opacity-95 animate-fadeInSlow">
+      Soft cotton. Bold prints. Everyday comfort—designed for you.
+    </p>
+
+    <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fadeInSlow">
+      <a href="#shop"
+         class="inline-block rounded-xl px-6 py-3 font-semibold bg-blue-600 hover:bg-blue-700 transition transform hover:scale-105 duration-300">
+        Shop Now
+      </a>
+      <a href="#new"
+         class="inline-block rounded-xl px-6 py-3 font-semibold bg-white/10 backdrop-blur hover:bg-white/20 border border-white/30 transition transform hover:scale-105 duration-300">
+        New Arrivals
+      </a>
+    </div>
+
+    <!-- Trust badges -->
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs md:text-sm opacity-90 animate-slideUp">
+      <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">Easy Returns</span>
+      <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">Secure Payment</span>
+      <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">Fast Delivery</span>
+    </div>
+  </div>
+
+  <!-- Bottom gradient fade -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent"></div>
+</section>
+
+<!-- ===== Featured Categories (Hero Banner এর পর) ===== -->
+<section class="max-w-7xl mx-auto px-6 py-12">
+  <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-8">
+    Shop by Category
+  </h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+    <!-- Men -->
+    <div class="relative group rounded-xl overflow-hidden shadow-lg cursor-pointer">
+      <img src="download (1).jpg" alt="Men Collection"
+           class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+      <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+        <h3 class="text-white text-xl font-semibold mb-3">Men</h3>
+        <a href="#men" class="px-4 py-2 bg-white text-gray-900 font-medium rounded-lg hover:bg-gray-200 transition">
+          Shop Men
+        </a>
+      </div>
+    </div>
+
+    <!-- Women -->
+    <div class="relative group rounded-xl overflow-hidden shadow-lg cursor-pointer">
+      <img src="download (2).jpg" alt="Women Collection"
+           class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+      <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+        <h3 class="text-white text-xl font-semibold mb-3">Women</h3>
+        <a href="#women" class="px-4 py-2 bg-white text-gray-900 font-medium rounded-lg hover:bg-gray-200 transition">
+          Shop Women
+        </a>
+      </div>
+    </div>
+
+    <!-- Kids -->
+    <div class="relative group rounded-xl overflow-hidden shadow-lg cursor-pointer">
+      <img src="download (3).jpg" alt="Kids Collection"
+           class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+      <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+        <h3 class="text-white text-xl font-semibold mb-3">Kids</h3>
+        <a href="#kids" class="px-4 py-2 bg-white text-gray-900 font-medium rounded-lg hover:bg-gray-200 transition">
+          Shop Kids
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Featured / New Arrivals ===== -->
+<section class="max-w-7xl mx-auto px-6 py-12">
+  <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-8">
+    New Arrivals
+  </h2>
+
+  <div class="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-6">
+    
+    <!-- Product 1 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+      <img src="download (4).jpg" alt="T-shirt 1" class="w-full h-48 object-cover">
+      <div class="p-3 text-center">
+        <h3 class="text-sm md:text-base font-semibold text-gray-800">Classic White Tee</h3>
+        <p class="text-gray-600 mt-1 text-sm">$20.00</p>
+        <button class="mt-2 px-3 py-1 w-full rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+      <img src="download (5).jpg" alt="T-shirt 2" class="w-full h-48 object-cover">
+      <div class="p-3 text-center">
+        <h3 class="text-sm md:text-base font-semibold text-gray-800">Graphic Black Tee</h3>
+        <p class="text-gray-600 mt-1 text-sm">$25.00</p>
+        <button class="mt-2 px-3 py-1 w-full rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+      <img src="download (6).jpg" alt="T-shirt 3" class="w-full h-48 object-cover">
+      <div class="p-3 text-center">
+        <h3 class="text-sm md:text-base font-semibold text-gray-800">Oversized Navy Tee</h3>
+        <p class="text-gray-600 mt-1 text-sm">$22.00</p>
+        <button class="mt-2 px-3 py-1 w-full rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+      <img src="download (7).jpg" alt="T-shirt 4" class="w-full h-48 object-cover">
+      <div class="p-3 text-center">
+        <h3 class="text-sm md:text-base font-semibold text-gray-800">Summer Yellow Tee</h3>
+        <p class="text-gray-600 mt-1 text-sm">$18.00</p>
+        <button class="mt-2 px-3 py-1 w-full rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+      <img src="download (8).jpg" alt="T-shirt 5" class="w-full h-48 object-cover">
+      <div class="p-3 text-center">
+        <h3 class="text-sm md:text-base font-semibold text-gray-800">Minimal Grey Tee</h3>
+        <p class="text-gray-600 mt-1 text-sm">$19.00</p>
+        <button class="mt-2 px-3 py-1 w-full rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+      <img src="download (9).jpg" alt="T-shirt 6" class="w-full h-48 object-cover">
+      <div class="p-3 text-center">
+        <h3 class="text-sm md:text-base font-semibold text-gray-800">Streetwear Tee</h3>
+        <p class="text-gray-600 mt-1 text-sm">$27.00</p>
+        <button class="mt-2 px-3 py-1 w-full rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+      <img src="download (10).jpg" alt="T-shirt 7" class="w-full h-48 object-cover">
+      <div class="p-3 text-center">
+        <h3 class="text-sm md:text-base font-semibold text-gray-800">Vintage Brown Tee</h3>
+        <p class="text-gray-600 mt-1 text-sm">$24.00</p>
+        <button class="mt-2 px-3 py-1 w-full rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+      <img src="download (11).jpg" alt="T-shirt 8" class="w-full h-48 object-cover">
+      <div class="p-3 text-center">
+        <h3 class="text-sm md:text-base font-semibold text-gray-800">Urban Black Tee</h3>
+        <p class="text-gray-600 mt-1 text-sm">$21.00</p>
+        <button class="mt-2 px-3 py-1 w-full rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 9 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+      <img src="download (12).jpg" alt="T-shirt 9" class="w-full h-48 object-cover">
+      <div class="p-3 text-center">
+        <h3 class="text-sm md:text-base font-semibold text-gray-800">Retro Blue Tee</h3>
+        <p class="text-gray-600 mt-1 text-sm">$23.00</p>
+        <button class="mt-2 px-3 py-1 w-full rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 10 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+      <img src="download (13).jpg" alt="T-shirt 10" class="w-full h-48 object-cover">
+      <div class="p-3 text-center">
+        <h3 class="text-sm md:text-base font-semibold text-gray-800">Cool Green Tee</h3>
+        <p class="text-gray-600 mt-1 text-sm">$26.00</p>
+        <button class="mt-2 px-3 py-1 w-full rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Special Offer / Discount Banner ===== -->
+<section class="relative bg-gradient-to-r from-yellow-400 via-red-400 to-pink-500 py-16 px-6 my-12 rounded-2xl shadow-lg overflow-hidden">
+  
+  <!-- Background Overlay (optional design effect) -->
+  <div class="absolute inset-0 bg-black/20"></div>
+
+  <!-- Content -->
+  <div class="relative max-w-4xl mx-auto text-center text-white">
+    <h2 class="text-3xl md:text-5xl font-extrabold mb-4 animate-pulse">
+      🔥 Big Summer Sale 🔥
+    </h2>
+    <p class="text-lg md:text-xl mb-6">
+      Flat <span class="font-bold">50% OFF</span> on All T-Shirts! Limited Time Only.
+    </p>
+    <a href="#shop" 
+       class="inline-block bg-white text-red-600 font-semibold px-8 py-3 rounded-xl shadow-md hover:bg-gray-100 transition transform hover:scale-105">
+      Shop Now
+    </a>
+  </div>
+</section>
+<!-- ===== Testimonials Auto Slider ===== -->
+<section class="bg-gray-50 py-16 px-6">
+  <div class="max-w-6xl mx-auto text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">What Our Customers Say</h2>
+    <p class="text-gray-600 mt-3">Real feedback from our happy T-shirt lovers</p>
+  </div>
+
+  <!-- Slider Container -->
+  <div class="relative max-w-4xl mx-auto overflow-hidden">
+    <div id="testimonial-slider" class="flex transition-transform duration-700 ease-in-out">
+      
+      <!-- Review 1 -->
+      <div class="min-w-full p-6">
+        <div class="bg-white rounded-2xl shadow-md p-6">
+          <div class="flex items-center mb-4">
+            <img src="download (14).jpg" alt="Customer 1" class="w-12 h-12 rounded-full mr-3">
+            <div class="text-left">
+              <h3 class="font-semibold text-gray-800">Rakib Hasan</h3>
+              <p class="text-sm text-gray-500">Dhaka, BD</p>
+            </div>
+          </div>
+          <div class="flex justify-center mb-3 text-yellow-400">
+            ⭐⭐⭐⭐⭐
+          </div>
+          <p class="text-gray-600 text-sm italic">
+            "The quality is amazing! The fabric is soft and comfortable. I’ll definitely order again."
+          </p>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="min-w-full p-6">
+        <div class="bg-white rounded-2xl shadow-md p-6">
+          <div class="flex items-center mb-4">
+            <img src="download (14).jpg" alt="Customer 2" class="w-12 h-12 rounded-full mr-3">
+            <div class="text-left">
+              <h3 class="font-semibold text-gray-800">Mitu Akter</h3>
+              <p class="text-sm text-gray-500">Chittagong, BD</p>
+            </div>
+          </div>
+          <div class="flex justify-center mb-3 text-yellow-400">
+            ⭐⭐⭐⭐⭐
+          </div>
+          <p class="text-gray-600 text-sm italic">
+            "Super fast delivery and the design looks even better in real life. Totally worth it!"
+          </p>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="min-w-full p-6">
+        <div class="bg-white rounded-2xl shadow-md p-6">
+          <div class="flex items-center mb-4">
+            <img src="download (14).jpg" alt="Customer 3" class="w-12 h-12 rounded-full mr-3">
+            <div class="text-left">
+              <h3 class="font-semibold text-gray-800">Arif Chowdhury</h3>
+              <p class="text-sm text-gray-500">Sylhet, BD</p>
+            </div>
+          </div>
+          <div class="flex justify-center mb-3 text-yellow-400">
+            ⭐⭐⭐⭐⭐
+          </div>
+          <p class="text-gray-600 text-sm italic">
+            "Best T-shirts I’ve ever bought online. Perfect fit and stylish at the same time."
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Newsletter Signup Section ===== -->
+<section class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 py-16 px-6 text-white">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">Subscribe & Get 10% OFF</h2>
+    <p class="text-lg mb-6">Join our newsletter and be the first to know about new arrivals, special offers, and exclusive deals.</p>
+    
+    <!-- Form -->
+    <form class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <input type="email" placeholder="Enter your email" 
+             class="w-full sm:w-2/3 px-4 py-3 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-300" required>
+      
+      <button type="submit" 
+              class="bg-yellow-400 text-gray-900 font-semibold px-6 py-3 rounded-xl shadow-md hover:bg-yellow-300 transition transform hover:scale-105">
+        Subscribe
+      </button>
+    </form>
+  </div>
+</section>
+<!-- ===== Footer Section ===== -->
+<footer class="bg-gray-900 text-gray-300 py-12 px-6">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+    
+    <!-- About -->
+    <div>
+      <h3 class="text-xl font-semibold text-white mb-4">About Us</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">
+        We provide high-quality T-shirts with trendy designs, comfortable fabrics, and affordable prices. 
+        Your satisfaction is our priority.
+      </p>
+    </div>
+    
+    <!-- Quick Links -->
+    <div>
+      <h3 class="text-xl font-semibold text-white mb-4">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-yellow-400 transition">Shop</a></li>
+        <li><a href="#" class="hover:text-yellow-400 transition">About</a></li>
+        <li><a href="#" class="hover:text-yellow-400 transition">Contact</a></li>
+        <li><a href="#" class="hover:text-yellow-400 transition">FAQs</a></li>
+      </ul>
+    </div>
+    
+    <!-- Policies -->
+    <div>
+      <h3 class="text-xl font-semibold text-white mb-4">Policies</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-yellow-400 transition">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-yellow-400 transition">Return Policy</a></li>
+        <li><a href="#" class="hover:text-yellow-400 transition">Terms & Conditions</a></li>
+        <li><a href="#" class="hover:text-yellow-400 transition">Shipping Info</a></li>
+      </ul>
+    </div>
+    
+    <!-- Newsletter & Social -->
+    <div>
+      <h3 class="text-xl font-semibold text-white mb-4">Stay Connected</h3>
+      <form class="flex items-center mb-4">
+        <input type="email" placeholder="Your email" 
+               class="w-full px-3 py-2 rounded-l-lg text-gray-800 focus:outline-none">
+        <button class="bg-yellow-400 px-4 py-2 rounded-r-lg text-gray-900 font-semibold hover:bg-yellow-300 transition">
+          Go
+        </button>
+      </form>
+      <div class="flex space-x-4">
+        <a href="#" class="hover:text-yellow-400"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="hover:text-yellow-400"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-yellow-400"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="hover:text-yellow-400"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm text-gray-500">
+    © 2025 T-Shirt Store. All rights reserved.
+  </div>
+</footer>
+
+
+<!-- Slider Script -->
+<script>
+  const slider = document.getElementById("testimonial-slider");
+  let index = 0;
+  const totalSlides = slider.children.length;
+
+  setInterval(() => {
+    index = (index + 1) % totalSlides;
+    slider.style.transform = `translateX(-${index * 100}%)`;
+  }, 4000); // auto slide every 4 seconds
+</script>
+
+
+
+
+<!-- Custom Animations -->
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fadeInSlow {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleBg {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+  }
+
+  .animate-fadeIn { animation: fadeIn 1s ease-in-out forwards; }
+  .animate-fadeInSlow { animation: fadeInSlow 1.3s ease-in-out forwards; }
+  .animate-slideUp { animation: slideUp 1.2s ease-in-out forwards; }
+  .animate-slideDown { animation: slideDown 1.2s ease-in-out forwards; }
+  .animate-scale { animation: scaleBg 12s ease-in-out infinite alternate; }
+</style>
+
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>
